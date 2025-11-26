@@ -1,0 +1,13 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<div class="alert alert-danger shadow">
+    <h4>Are you sure?</h4>
+    <p>Do you really want to delete "<strong>{{ object.title }}</strong>"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'todo-list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

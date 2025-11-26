@@ -1,0 +1,61 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="h5 mb-0">Current Tasks</span>
+        <a href="{% url 'todo-create' %}" class="btn btn-primary btn-sm">+ New Task</a>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for todo in todos %}
+        <li class="list-group-item d-flex justify-content-between align-items-center {% if todo.is_resolved %}bg-light{% endif %}">
+            
+            <!-- Task Info (Left Side) -->
+            <div class="me-auto">
+                <h5 class="mb-0">
+                    <!-- Title: Strikethrough if resolved -->
+                    <a href="{% url 'todo-update' todo.pk %}" class="text-reset text-decoration-none {% if todo.is_resolved %}text-decoration-line-through text-muted{% endif %}">
+                        {{ todo.title }}
+                    </a>
+                </h5>
+                <small class="text-muted">
+                    {% if todo.due_date %}
+                        Due: {{ todo.due_date|date:"M d, Y" }}
+                    {% else %}
+                        No deadline
+                    {% endif %}
+                </small>
+            </div>
+
+            <!-- Action Buttons (Right Side) -->
+            <div class="d-flex gap-2 align-items-center">
+                
+                <!-- Toggle Resolved Status Form -->
+                <form action="{% url 'todo-toggle' todo.pk %}" method="post">
+                    {% csrf_token %}
+                    {% if todo.is_resolved %}
+                        <!-- Button to Un-resolve -->
+                        <button type="submit" class="btn btn-outline-secondary btn-sm" title="Mark as unresolved">
+                            Undo
+                        </button>
+                    {% else %}
+                        <!-- Button to Resolve -->
+                        <button type="submit" class="btn btn-success btn-sm" title="Mark as done">
+                            Resolve
+                        </button>
+                    {% endif %}
+                </form>
+
+                <!-- Delete Button -->
+                <a href="{% url 'todo-delete' todo.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </div>
+            
+        </li>
+        {% empty %}
+        <li class="list-group-item text-center py-4 text-muted">
+            No tasks found. Time to create one!
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

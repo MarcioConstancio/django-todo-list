@@ -1,0 +1,37 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header">
+        {% if form.instance.pk %}Edit Task{% else %}New Task{% endif %}
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Simple manual rendering using Bootstrap classes -->
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" class="form-control" value="{{ form.title.value|default:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control">{{ form.description.value|default:'' }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Due Date (YYYY-MM-DD)</label>
+                <input type="datetime-local" name="due_date" class="form-control" value="{{ form.due_date.value|date:'Y-m-d\TH:i' }}">
+            </div>
+            {% if form.instance.pk %}
+            <div class="mb-3 form-check">
+                <input type="checkbox" name="is_resolved" class="form-check-input" id="resolvedCheck" {% if form.is_resolved.value %}checked{% endif %}>
+                <label class="form-check-label" for="resolvedCheck">Mark as Resolved</label>
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-success">Save</button>
+            <a href="{% url 'todo-list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
